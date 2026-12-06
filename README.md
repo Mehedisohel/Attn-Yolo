@@ -92,7 +92,7 @@ PIDray training and evaluation notebooks. Every notebook trains and evaluates th
 
 ### `notebook/Clcxray/`
 
-CLCXray cross-dataset evaluation notebooks. The recipe is the same Attn-YOLO model trained separately on CLCXray and tested on its official test split.:
+CLCXray cross-dataset evaluation notebooks. The recipe is the same Attn-YOLO model trained separately on CLCXray and tested on its official test split.
 
 
 
@@ -108,9 +108,9 @@ Requirements: Python, PyTorch, `ultralytics==8.4.213`.
 
 ## Authors
 
-- Mohammad Mehedi Sohel — (joint first author)
-- Intesar Hossain — (joint first author)
-- Antu Chowdhury — (corresponding author)
+- Mohammad Mehedi Sohel — (Joint first author)
+- Intesar Hossain — (Joint first author)
+- Antu Chowdhury — (Corresponding author)
 
 All authors are at the Department of Computer Science and Engineering, East Delta University.
 
