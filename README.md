@@ -6,10 +6,13 @@ Attn-YOLO is a lightweight YOLOv8-based detector for prohibited items in X-ray b
 
 ```
 .
-├── notebook/
-│   ├── pidray/      # PIDray training and evaluation notebooks
-│   └── Clcxray/     # CLCXray cross-dataset evaluation notebooks
-└── Paper/           # Journal paper draft (LaTeX, figures, Supplement)
+├── Notebooks/
+│   ├── Pidray/      # PIDray training and evaluation notebooks (v8n, v8s)
+│   ├── Clcxray/     # CLCXray cross-dataset notebooks (v8n, v8s)
+│   └── Hixray/      # HiXray cross-dataset notebook (v8s)
+└── Paper/           # Journal paper draft (PDF) and figures
+    ├── attn-yolo-paper.pdf
+    └── figures/     # Fig. 1-8 as used in the paper
 ```
 
 ## Model
@@ -41,7 +44,7 @@ Attn-YOLO = YOLOv8 + CSAF + EMA + ZGSF.
 
 ### HiXray (cross-dataset check only)
 
-- 45,364 images, 8 classes, official split train 36,295 / test 9,069. No notebook folder for HiXray lives in this repo; the HiXray result is reported in the paper only.
+- 45,364 images, 8 classes, official split train 36,295 / test 9,069. The v8s cross-dataset notebook is in `Notebooks/Hixray/`.
 
 ## Training recipe (shared protocol)
 
@@ -63,8 +66,8 @@ PIDray (mAP50, seed 42; hidden mAP50-95 in the last column):
 
 | Model | Easy | Hard | Hidden | Hidden mAP50-95 | Params | GFLOPs |
 |---|---|---|---|---|---|---|
-| Attn-YOLO-n | 0.8522 | 0.8633 | 0.6799 | 0.5394 | 3,299,828 | 9.4 |
-| Attn-YOLO-s | 0.8776 | 0.8870 | 0.7325 | 0.5966 | 11,785,996 | 31.7 |
+| Attn-YOLO-n | 0.8522 | 0.8633 | 0.6799 | 0.5344 | 3,299,828 | 9.4 |
+| Attn-YOLO-s | 0.8776 | 0.8870 | 0.7325 | 0.5966 | 11,785,996 | 30.0 |
 
 - Hidden is the main number. Attn-YOLO-n improves over the no-fusion model (Row 6, 0.6735) by 0.49 points, and Attn-YOLO-s is the first single model over 0.70 on hidden.
 
@@ -75,7 +78,7 @@ CLCXray (official test, mAP50):
 | Model | mAP50 |
 |---|---|
 | Attn-YOLO-n | 0.6877 |
-| Attn-YOLO-s | 0.716 |
+| Attn-YOLO-s | 0.7266 |
 
 HiXray (official test, mAP50, cross-dataset check): Attn-YOLO-s 0.8211.
 
@@ -83,16 +86,26 @@ HiXray (official test, mAP50, cross-dataset check): Attn-YOLO-s 0.8211.
 
 ## Folder contents
 
-### `notebook/pidray/`
+### `Notebooks/Pidray/`
 
-PIDray training and evaluation notebooks. Every notebook trains and evaluates the same Attn-YOLO recipe above unless its name says otherwise.:
+PIDray training and evaluation notebooks: the full Attn-YOLOv8n run and the
+full Attn-YOLOv8s run (part 1 and part 2 resume). Each folder has its own
+README.
 
+### `Notebooks/Clcxray/`
 
+CLCXray cross-dataset notebooks (v8n and v8s), retrained from COCO weights
+and tested on the official test split. Each folder has its own README.
 
+### `Notebooks/Hixray/`
 
-### `notebook/Clcxray/`
+HiXray cross-dataset notebook (v8s), retrained from COCO weights and tested
+on the official test split.
 
-CLCXray cross-dataset evaluation notebooks. The recipe is the same Attn-YOLO model trained separately on CLCXray and tested on its official test split.
+### `Paper/`
+
+The journal paper draft (`attn-yolo-paper.pdf`) and its figures
+(`figures/`, Fig. 1-8).
 
 
 
@@ -110,6 +123,7 @@ Requirements: Python, PyTorch, `ultralytics==8.4.213`.
 
 - Mohammad Mehedi Sohel — (Joint first author)
 - Intesar Hossain — (Joint first author)
+- Isthehuj Monsoor
 - Antu Chowdhury — (Corresponding author)
 
 All authors are at the Department of Computer Science and Engineering, East Delta University.
